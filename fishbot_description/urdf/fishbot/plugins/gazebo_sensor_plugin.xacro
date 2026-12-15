@@ -1,0 +1,132 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:macro name="gazebo_sensor_plugin">
+        <gazebo reference="laser_link">
+            <sensor name="laserscan" type="gpu_lidar">
+                <always_on>true</always_on>
+                <visualize>true</visualize>
+                <update_rate>5</update_rate>
+                <pose>0 0 0 0 0 0</pose>
+                <topic>/scan</topic>
+                <gz_frame_id>laser_link</gz_frame_id>
+                <lidar>
+                    <scan>
+                        <horizontal>
+                            <samples>360</samples>
+                            <resolution>1</resolution>
+                            <min_angle>0</min_angle>
+                            <max_angle>6.28</max_angle>
+                        </horizontal>
+                    </scan>
+                    <range>
+                        <min>0.12</min>
+                        <max>8.0</max>
+                        <resolution>0.015</resolution>
+                    </range>
+                    <noise>
+                        <type>gaussian</type>
+                        <mean>0.0</mean>
+                        <stddev>0.01</stddev>
+                    </noise>
+                </lidar>
+            </sensor>
+        </gazebo>
+
+        <gazebo reference="imu_link">
+            <sensor name="imu_sensor" type="imu">
+              <always_on>true</always_on>
+              <update_rate>100</update_rate>
+              <topic>/imu</topic>
+              <gz_frame_id>imu_link</gz_frame_id>
+              <imu>
+                  <!-- 以世界坐标轴为姿态参考，保留机器人生成时的姿态。 -->
+                  <orientation_reference_frame>
+                      <localization>CUSTOM</localization>
+                      <custom_rpy parent_frame="world">0 0 0</custom_rpy>
+                  </orientation_reference_frame>
+                  <angular_velocity>
+                      <x>
+                          <noise type="gaussian">
+                              <mean>0.0</mean>
+                              <stddev>2e-4</stddev>
+                              <bias_mean>0.0000075</bias_mean>
+                              <bias_stddev>0.0000008</bias_stddev>
+                          </noise>
+                      </x>
+                      <y>
+                          <noise type="gaussian">
+                              <mean>0.0</mean>
+                              <stddev>2e-4</stddev>
+                              <bias_mean>0.0000075</bias_mean>
+                              <bias_stddev>0.0000008</bias_stddev>
+                          </noise>
+                      </y>
+                      <z>
+                          <noise type="gaussian">
+                              <mean>0.0</mean>
+                              <stddev>2e-4</stddev>
+                              <bias_mean>0.0000075</bias_mean>
+                              <bias_stddev>0.0000008</bias_stddev>
+                          </noise>
+                      </z>
+                  </angular_velocity>
+                  <linear_acceleration>
+                      <x>
+                          <noise type="gaussian">
+                              <mean>0.0</mean>
+                              <stddev>1.7e-2</stddev>
+                              <bias_mean>0.1</bias_mean>
+                              <bias_stddev>0.001</bias_stddev>
+                          </noise>
+                      </x>
+                      <y>
+                          <noise type="gaussian">
+                              <mean>0.0</mean>
+                              <stddev>1.7e-2</stddev>
+                              <bias_mean>0.1</bias_mean>
+                              <bias_stddev>0.001</bias_stddev>
+                          </noise>
+                      </y>
+                      <z>
+                          <noise type="gaussian">
+                              <mean>0.0</mean>
+                              <stddev>1.7e-2</stddev>
+                              <bias_mean>0.1</bias_mean>
+                              <bias_stddev>0.001</bias_stddev>
+                          </noise>
+                      </z>
+                  </linear_acceleration>
+              </imu>
+            </sensor>
+        </gazebo>
+
+        <gazebo reference="camera_link">
+            <sensor name="camera_sensor" type="rgbd_camera">
+                <always_on>true</always_on>
+                <update_rate>10</update_rate>
+                <topic>/camera_sensor</topic>
+                <camera name="camera">
+                    <optical_frame_id>camera_optical_link</optical_frame_id>
+                    <horizontal_fov>1.5009831567</horizontal_fov>
+                    <image>
+                        <width>800</width>
+                        <height>600</height>
+                        <format>R8G8B8</format>
+                    </image>
+                    <clip>
+                        <near>0.1</near>
+                        <far>100</far>
+                    </clip>
+                    <distortion>
+                        <k1>0.0</k1>
+                        <k2>0.0</k2>
+                        <k3>0.0</k3>
+                        <p1>0.0</p1>
+                        <p2>0.0</p2>
+                        <center>0.5 0.5</center>
+                    </distortion>
+                </camera>
+            </sensor>
+        </gazebo>
+    </xacro:macro>
+</robot>
