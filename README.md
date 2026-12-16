@@ -53,13 +53,13 @@ colcon build
 新建终端，运行仿真
 ```
 source intall/setup.bash
-ros2 launch fishbot_description gazebo.launch.py
+ros2 launch fishbot_description gazebo_sim.launch.py
 ```
 
 新建终端，运行导航
 ```
 source intall/setup.bash
-ros2 launch fishbot_navigation2  navigation2.launch.py
+ros2 launch fishbot_navigation2 navigation2.launch.py
 ```
 
 新建终端，运行自动巡检

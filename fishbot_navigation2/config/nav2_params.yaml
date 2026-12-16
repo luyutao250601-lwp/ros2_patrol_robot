@@ -96,7 +96,9 @@ controller_server:
       xy_goal_tolerance: 0.15
       yaw_goal_tolerance: 0.15
     FollowPath:
-      plugin: "nav2_mppi_controller::MPPIController"
+      plugin: "nav2_custom_controller::CustomController"
+      max_linear_speed: 0.1
+      max_angular_speed: 1.0
       time_steps: 56
       model_dt: 0.05
       batch_size: 2000
@@ -282,7 +284,8 @@ planner_server:
     planner_plugins: ["GridBased"]
     costmap_update_timeout: 1.0
     GridBased:
-      plugin: "nav2_navfn_planner::NavfnPlanner"
+      plugin: "nav2_custom_planner/CustomPlanner"
+      interpolation_resolution: 0.1
       tolerance: 0.5
       use_astar: false
       allow_unknown: true
