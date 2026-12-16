@@ -8,7 +8,7 @@
 - fishbot_description 机器人描述文件，包含仿真相关配置
 - fishbot_navigation 机器人导航功能包，包含导航相关配置
 - fishbot_application 机器人应用功能包，包含语音播放和图像采集功能
-- autopatrol——interfaces 机器人自动巡检接口功能包，包含自动巡检相关接口
+- autopatrol_interfaces 机器人自动巡检接口功能包，包含自动巡检相关接口
 - autopatrol_robot 机器人自动巡检实现功能包
 - nav2_custom_controller 机器人自定义控制器插件功能包，包含自定义控制器实现
 - nav2_custom_planner 机器人自定义规划器插件功能包，包含自定义规划器实现
